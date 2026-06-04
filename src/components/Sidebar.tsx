@@ -40,16 +40,10 @@ export function Sidebar() {
         />
       )}
 
-      <motion.aside
-        initial={false}
-        animate={{ 
-          x: isMobileOpen ? 0 : -240, // For mobile, move in/out
-        }}
+      <aside
         className={cn(
-          "fixed top-0 left-0 h-screen z-50 flex flex-col bg-[#050505] border-r border-card-border py-8 w-60",
-          // On large screens we want x:0 and no transition to mobile x
-          "lg:translate-x-0 transition-transform duration-300",
-          !isMobileOpen && "max-lg:-translate-x-full"
+          "fixed top-0 left-0 h-screen z-50 flex flex-col bg-[#050505] border-r border-card-border py-8 w-60 transition-transform duration-300 ease-in-out",
+          isMobileOpen ? "translate-x-0" : "-translate-x-full lg:translate-x-0"
         )}
       >
         <div className="flex items-center px-6 mb-12 gap-3">
@@ -70,7 +64,7 @@ export function Sidebar() {
                 key={item.id}
                 href={item.href}
                 onClick={() => {
-                  if (window.innerWidth < 1024) setIsMobileOpen(false);
+                  if (window.innerWidth < 1050) setIsMobileOpen(false);
                 }}
                 className="relative flex items-center w-full px-3 py-3 rounded-xl transition-colors text-left"
               >
@@ -109,7 +103,7 @@ export function Sidebar() {
             <span className="font-medium whitespace-nowrap">Log Out</span>
           </button>
         </div>
-      </motion.aside>
+      </aside>
     </>
   );
 }
