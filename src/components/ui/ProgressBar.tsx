@@ -13,7 +13,7 @@ export function ProgressBar({ progress }: ProgressBarProps) {
         initial={{ width: "0%" }}
         animate={{ width: `${progress}%` }}
         transition={{ duration: 1, ease: "easeOut", delay: 0.2 }}
-        className="h-full bg-gradient-to-r from-primary to-blue-400 rounded-full"
+        className="h-full bg-gradient-to-r from-primary/70 to-primary rounded-full"
       />
     </div>
   );

@@ -42,15 +42,15 @@ export function Sidebar() {
 
       <aside
         className={cn(
-          "fixed top-0 left-0 h-screen z-50 flex flex-col bg-[#050505] border-r border-card-border py-8 w-60 transition-transform duration-300 ease-in-out",
+          "fixed top-0 left-0 h-screen z-50 flex flex-col bg-card border-r border-card-border py-8 w-60 transition-transform duration-300 ease-in-out",
           isMobileOpen ? "translate-x-0" : "-translate-x-full lg:translate-x-0"
         )}
       >
         <div className="flex items-center px-6 mb-12 gap-3">
-          <div className="w-8 h-8 rounded-lg bg-primary flex items-center justify-center shrink-0">
-            <GraduationCap className="w-5 h-5 text-white" />
+          <div className="w-8 h-8 rounded-lg bg-primary flex items-center justify-center shrink-0 shadow-md shadow-primary/20">
+            <GraduationCap className="w-5 h-5 text-black font-bold" />
           </div>
-          <span className="font-bold text-lg tracking-tight whitespace-nowrap">
+          <span className="font-bold text-lg tracking-tight whitespace-nowrap text-white">
             Nexus Edu
           </span>
         </div>
@@ -66,12 +66,12 @@ export function Sidebar() {
                 onClick={() => {
                   if (window.innerWidth < 1050) setIsMobileOpen(false);
                 }}
-                className="relative flex items-center w-full px-3 py-3 rounded-xl transition-colors text-left"
+                className="relative flex items-center w-full px-3 py-3 rounded-xl transition-colors text-left group"
               >
                 {isActive && (
                   <motion.div
                     layoutId="active-nav-bg"
-                    className="absolute inset-0 bg-card-border rounded-xl"
+                    className="absolute inset-0 bg-primary/10 border border-primary/20 rounded-xl"
                     transition={{ type: "spring", bounce: 0.2, duration: 0.6 }}
                   />
                 )}
@@ -80,13 +80,13 @@ export function Sidebar() {
                   <item.icon 
                     className={cn(
                       "w-5 h-5 shrink-0 transition-colors",
-                      isActive ? "text-primary" : "text-gray-400"
+                      isActive ? "text-primary" : "text-gray-400 group-hover:text-gray-200"
                     )} 
                   />
                   <span
                     className={cn(
                       "font-medium whitespace-nowrap transition-colors",
-                      isActive ? "text-foreground" : "text-gray-400 hover:text-gray-200"
+                      isActive ? "text-white" : "text-gray-400 group-hover:text-gray-200"
                     )}
                   >
                     {item.label}

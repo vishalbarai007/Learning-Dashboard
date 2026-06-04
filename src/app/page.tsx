@@ -1,97 +1,113 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { ArrowRight, BookOpen, GraduationCap, Trophy } from "lucide-react";
+import { ArrowRight, BookOpen, Database, Activity, BarChart3, GraduationCap } from "lucide-react";
 import Link from "next/link";
 
 export default function HomePage() {
   return (
-    <div className="flex-1 flex flex-col items-center justify-center min-h-[calc(100vh-2rem)] p-8 relative overflow-hidden">
-      {/* Abstract Background Elements */}
-      <div className="absolute top-1/4 -left-32 w-96 h-96 bg-primary/20 rounded-full blur-[128px] pointer-events-none" />
-      <div className="absolute bottom-1/4 -right-32 w-96 h-96 bg-purple-500/20 rounded-full blur-[128px] pointer-events-none" />
+    <div className="flex-1 flex flex-col items-center justify-center min-h-[calc(100vh-2rem)] p-8 relative overflow-hidden bg-background">
+      {/* Supabase-style Architectural SVG Background Grid */}
+      <div className="absolute inset-0 z-0 pointer-events-none opacity-20 [mask-image:radial-gradient(ellipse_at_center,white_transparent_80%)]">
+        <svg className="w-full h-full stroke-card-border" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+              <path d="M 40 0 L 0 0 0 40" fill="none" strokeWidth="1" />
+            </pattern>
+          </defs>
+          <rect width="100%" height="100%" fill="url(#grid)" />
+        </svg>
+      </div>
+
+      {/* Decorative Radial Green Glow */}
+      <div className="absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[300px] bg-primary/10 rounded-full blur-[120px] pointer-events-none z-0" />
 
       <motion.div
-        initial={{ opacity: 0, y: 20 }}
+        initial={{ opacity: 0, y: 15 }}
         animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.8, ease: "easeOut" }}
-        className="max-w-4xl w-full text-center relative z-10"
+        transition={{ duration: 0.6, ease: "easeOut" }}
+        className="max-w-4xl w-full text-center relative z-10 space-y-8"
       >
-        <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-card border border-card-border mb-8 shadow-sm">
-          <span className="w-2 h-2 rounded-full bg-green-500 animate-pulse" />
-          <span className="text-sm font-medium text-gray-300">New learning paths available</span>
+        {/* Badge */}
+        <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-card border border-card-border shadow-md">
+          <span className="w-2 h-2 rounded-full bg-primary animate-pulse" />
+          <span className="text-xs font-semibold text-gray-300 tracking-wide">
+            Powered by Supabase Database
+          </span>
         </div>
 
-        <h1 className="text-5xl md:text-7xl font-bold tracking-tight text-white mb-6">
-          Master new skills with{" "}
-          <span className="text-transparent bg-clip-text bg-gradient-to-r from-primary to-purple-400">
-            Nexus Edu
-          </span>
-        </h1>
-        
-        <p className="text-lg md:text-xl text-gray-400 mb-12 max-w-2xl mx-auto leading-relaxed">
-          The next-generation learning platform designed to help you track your progress, build streaks, and achieve your educational goals faster than ever.
-        </p>
+        {/* Hero Title */}
+        <div className="space-y-4">
+          <h1 className="text-5xl md:text-7xl font-bold tracking-tight text-white leading-tight">
+            The Developer-Native{" "}
+            <span className="block text-transparent bg-clip-text bg-gradient-to-r from-primary to-emerald-400">
+              Learning Dashboard
+            </span>
+          </h1>
+          
+          <p className="text-lg md:text-xl text-gray-400 max-w-2xl mx-auto leading-relaxed font-normal">
+            Nexus Edu is a high-fidelity learning management hub. Track course roadmaps, visualize learning streaks, and analyze dynamic metrics connected to a Postgres backend.
+          </p>
+        </div>
 
-        <div className="flex flex-col sm:flex-row items-center justify-center gap-4 mb-20">
+        {/* CTA Buttons */}
+        <div className="flex flex-col sm:flex-row items-center justify-center gap-4 pt-4">
           <Link href="/dashboard">
-            <motion.button 
-              whileHover={{ scale: 1.05 }}
-              whileTap={{ scale: 0.95 }}
-              className="px-8 py-4 rounded-full bg-primary text-primary-foreground font-semibold flex items-center gap-2 hover:bg-primary/90 transition-colors shadow-lg shadow-primary/25"
-            >
+            <button className="px-6 py-3.5 rounded-lg bg-primary text-black font-semibold flex items-center gap-2 hover:bg-primary/90 transition-all shadow-lg hover:shadow-primary/20 cursor-pointer text-sm">
               Go to Dashboard
-              <ArrowRight className="w-5 h-5" />
-            </motion.button>
+              <ArrowRight className="w-4 h-4" />
+            </button>
           </Link>
           <Link href="/stats">
-            <motion.button 
-              whileHover={{ scale: 1.05 }}
-              whileTap={{ scale: 0.95 }}
-              className="px-8 py-4 rounded-full bg-card text-white font-semibold flex items-center gap-2 border border-card-border hover:bg-card-hover transition-colors"
-            >
-              View My Stats
-            </motion.button>
+            <button className="px-6 py-3.5 rounded-lg bg-[#141416] text-white font-semibold flex items-center gap-2 border border-card-border hover:bg-card-hover transition-colors cursor-pointer text-sm">
+              View Database Stats
+            </button>
           </Link>
         </div>
 
         {/* Feature Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 text-left">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 text-left pt-16">
           {[
             {
-              icon: BookOpen,
-              title: "Interactive Courses",
-              desc: "Follow structured roadmaps with visual progress tracking for every module.",
-              color: "text-blue-400",
-              bg: "bg-blue-500/10"
+              icon: Database,
+              title: "Postgres Dynamic Sync",
+              desc: "Stats page fetches data directly from active database tables using Supabase JS client.",
+              color: "text-primary",
+              bg: "bg-primary/10",
+              border: "border-primary/20"
             },
             {
-              icon: Trophy,
-              title: "Build Streaks",
-              desc: "Stay motivated with daily learning streaks and beautiful activity graphs.",
-              color: "text-amber-400",
-              bg: "bg-amber-500/10"
+              icon: Activity,
+              title: "Interactive Activity",
+              desc: "GitHub-style commit grids representing learning hours with hover tooltips and dynamic color intensities.",
+              color: "text-emerald-400",
+              bg: "bg-emerald-500/10",
+              border: "border-emerald-500/10"
             },
             {
-              icon: GraduationCap,
-              title: "Achieve Mastery",
-              desc: "Complete comprehensive projects to rank up and prove your new skills.",
-              color: "text-purple-400",
-              bg: "bg-purple-500/10"
+              icon: BarChart3,
+              title: "Dynamic Metrics",
+              desc: "Computes course completion rates, active enrollment stats, and learning speed straight from course data.",
+              color: "text-primary",
+              bg: "bg-primary/10",
+              border: "border-primary/20"
             }
           ].map((feature, i) => (
             <motion.div
               key={i}
-              initial={{ opacity: 0, y: 20 }}
+              initial={{ opacity: 0, y: 15 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.2 + (i * 0.1), duration: 0.5 }}
-              className="p-6 rounded-3xl bg-card/50 border border-card-border backdrop-blur-sm"
+              transition={{ delay: 0.15 + (i * 0.08), duration: 0.5 }}
+              className="p-6 rounded-2xl bg-card/60 border border-card-border backdrop-blur-sm hover:border-card-border/80 transition-colors group relative overflow-hidden"
             >
-              <div className={`w-12 h-12 rounded-2xl ${feature.bg} flex items-center justify-center mb-4`}>
-                <feature.icon className={`w-6 h-6 ${feature.color}`} />
+              {/* Corner accent glow */}
+              <div className="absolute top-0 right-0 w-24 h-24 bg-primary/5 rounded-full blur-2xl pointer-events-none group-hover:bg-primary/10 transition-colors" />
+              
+              <div className={`w-10 h-10 rounded-xl ${feature.bg} border ${feature.border} flex items-center justify-center mb-4`}>
+                <feature.icon className={`w-5 h-5 ${feature.color}`} />
               </div>
-              <h3 className="text-xl font-bold text-white mb-2">{feature.title}</h3>
-              <p className="text-gray-400 leading-relaxed">{feature.desc}</p>
+              <h3 className="text-lg font-bold text-white mb-2">{feature.title}</h3>
+              <p className="text-sm text-gray-405 leading-relaxed">{feature.desc}</p>
             </motion.div>
           ))}
         </div>

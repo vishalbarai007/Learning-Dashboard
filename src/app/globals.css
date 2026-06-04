@@ -1,15 +1,15 @@
 @import "tailwindcss";
 
 @theme {
-  --color-background: #000000;
-  --color-foreground: #ededed;
-  --color-card: #0a0a0a;
-  --color-card-border: #1f1f1f;
-  --color-card-hover: #141414;
-  --color-primary: #3b82f6;
-  --color-primary-glow: rgba(59, 130, 246, 0.5);
+  --color-background: #0b0b0c;
+  --color-foreground: #fcfcfc;
+  --color-card: #141415;
+  --color-card-border: #232326;
+  --color-card-hover: #1c1c1e;
+  --color-primary: #3ecf8e;
+  --color-primary-glow: rgba(62, 207, 142, 0.4);
   
-  --font-sans: var(--font-geist-sans);
+  --font-sans: var(--font-inter);
   --font-mono: var(--font-geist-mono);
 }
 
